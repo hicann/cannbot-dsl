@@ -30,7 +30,7 @@ API groups every two adjacent scales into one pair, so the grouping axis length 
 | Buffer | Selects data 2/3/4 Buffers by L1 capacity and the MTE2/Cube model; L0A/L0B use double buffering; L0C uses double buffering when capacity is sufficient |
 | UnitFlag | Intermediate MMADs use UnitFlag 2, and the final MMAD and FixPipe use UnitFlag 3 |
 | L2 cache | Adaptively enabled or disabled based on matrix reuse |
-| Supported Architectures | NPU ARCH 3510 (Ascend 950PR / Ascend 950DT) |
+| Supported Architectures | NPU ARCH 3510 (Ascend 950PR&950DT series products) |
 
 The operator derives baseM/baseN/baseK, L1/L0 partitioning, and Buffer parameters through host-side tiling,
 and the Device Kernel adopts adaptive sliding-window multi-core scheduling, AL1 full-load, and the L1/L0 ping-pong
@@ -137,7 +137,7 @@ be set together, and the storage types of A/B must both be INT8.
 | Buffer | Selects data 2/4 Buffers by L1 capacity; L0A/L0B use double buffering; L0C uses double buffering when capacity is sufficient |
 | L2 cache | Adaptively enabled or disabled based on matrix reuse |
 | UnitFlag | Intermediate MMADs use UnitFlag 2, and the final MMAD and FixPipe use UnitFlag 3 |
-| Supported Architectures | NPU ARCH 3510 (Ascend 950PR / Ascend 950DT) |
+| Supported Architectures | NPU ARCH 3510 (Ascend 950PR&950DT series products) |
 
 ### Input Paths
 
@@ -329,7 +329,7 @@ pair, so the grouping axis length of scales is `ceil(K / 64)`, and the last dime
 | Buffer | Selects data 2/3/4 Buffers by L1 capacity; L0A/L0B double buffering; L0C double buffering when capacity is sufficient |
 | UnitFlag | Intermediate MMADs use UnitFlag 2, and the final MMAD and FixPipe use UnitFlag 3 |
 | L2 cache | Adaptively enabled or disabled based on matrix reuse; the atomic accumulation exit uses l2_cache_ctl=1 |
-| Supported Architectures | NPU ARCH 3510 (Ascend 950PR / Ascend 950DT) |
+| Supported Architectures | NPU ARCH 3510 (Ascend 950PR&950DT series products) |
 
 The operator derives baseM/baseN/baseK, L1/L0 partitioning, and Buffer parameters through host-side tiling,
 and the Device Kernel adopts the K three-level window (scaleKL1 ⊇ kL1 ⊇ baseK) pipeline, with the data flow

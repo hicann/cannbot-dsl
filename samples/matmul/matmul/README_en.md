@@ -22,7 +22,7 @@ $$
 | Inputs | 2D contiguous matrices |
 | Multi-core parallelism | Adaptive sliding-window multi-core scheduling |
 | L2 cache | Adaptively enabled or disabled based on matrix reuse |
-| Supported architectures | NPU ARCH 3510 (Ascend 950PR / Ascend 950DT) |
+| Supported architectures | NPU ARCH 3510 (Ascend 950PR&950DT series products) |
 
 The operator derives baseM/baseN/baseK, L1/L0 partitioning, and double buffer parameters through host-side tiling, and the device kernel uses adaptive sliding-window multi-core scheduling + an L1/L0 ping-pong pipeline, with the data flow GM → L1 (MTE2) → L0A/L0B (MTE1) → MMAD (M) → L0C → GM (FIXPIPE). For implementation details, see `matmul.py`.
 
@@ -88,7 +88,7 @@ The data flow is GM → L1 (MTE2, nd2nz, L2 cache control) → L0A/L0B (MTE1) �
 | Scheduling strategy | AIC handles DP/SK tile computation, and AIV handles workspace reduce |
 | L2 cache | Adaptively enabled or disabled based on matrix reuse |
 | Sliding window | The pure DP path enables slide window + row reversal |
-| Supported architectures | NPU ARCH 3510 (Ascend 950PR / Ascend 950DT) |
+| Supported architectures | NPU ARCH 3510 (Ascend 950PR&950DT series products) |
 
 ### Quick Start
 

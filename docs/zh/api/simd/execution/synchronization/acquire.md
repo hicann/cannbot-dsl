@@ -1,4 +1,4 @@
-# GroupSync.acquire
+# GroupSync.acquire（试验）
 
 ## 产品支持情况
 
@@ -31,6 +31,9 @@ acquire(q: int | ScalarValue, *, blocking: bool = True) -> GroupSyncTicket | tup
 `ticket`是`GroupSyncTicket`对象。`ticket.slot`表示本轮写入的缓冲区编号，`ticket.round`表示轮次`q`。写入完成后，将这个对象传给[commit](./commit.md)。
 
 ## 约束说明
+
+> [!CAUTION]注意
+> 该接口在后续版本可能存在变更，暂不支持应用于生产环境。
 
 - 在核函数的VF区域外调用。各参与核应按相同的轮次顺序使用同一块缓冲区。
 - 使用同一个[GroupSync](./group-sync.md#约束说明)对象调用`acquire`和`commit`。每个`ticket`只能用于一次`commit`。

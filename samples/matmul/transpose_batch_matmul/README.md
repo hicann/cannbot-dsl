@@ -28,7 +28,7 @@ $$
 | 尾块处理   | nd2nz 随路零填充（列轴，c0 粒度：fp16/bf16=16、fp32=8）；K 尾块按 c0 对齐裁剪 L0 搬运与 MMAD 视图，K-major B 的 GM 侧补零到 ceil_c0(K)（消除 L1 行残留）；M/N 尾块由 FIXPIPE 源窗口裁剪到 actual extent（dst GM 窗口尾块感知），M/N/K 任意值 |
 | 多核并行   | B×m_tiles×n_tiles tile 网格线性 stride 调度（grid = min(tile 总数, 平台 cube 核数)；bsf>1 用 [bsf, inner, m_tiles, n_tiles] 分解表重建批坐标，无运行时除法）；bsf=1 的 tile 访问序为 m 最内层（`[B, n_tiles, m_tiles]` 分解表，实测比 n 最内层快 8%——L2 局部性，语义透明） |
 | 内轴上限   | perm_x1=[1,0,2] 时 B·K < 65536、其余 K < 65536（ND2NZ 随路转换上限的保守取值；DSL 引擎实测无此限） |
-| 支持架构   | NPU ARCH 3510（Ascend 950PR / Ascend 950DT） |
+| 支持架构   | NPU ARCH 3510（Ascend 950PR&950DT系列产品） |
 
 ### 已知限制（与 built-in 的差异）
 

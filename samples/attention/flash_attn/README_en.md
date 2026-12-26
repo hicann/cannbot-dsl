@@ -19,7 +19,7 @@ $$
 | GQA | Supported; N1 must be an integer multiple of N2 |
 | D | 64, 128, and 256 (the D of Q/K/V is the same) |
 | Paged KV | PA_BNBD, PA_BBND, and PA_NZ |
-| Supported Architectures | NPU ARCH 3510 (Ascend 950PR / Ascend 950DT) |
+| Supported Architectures | NPU ARCH 3510 (Ascend 950PR&950DT series products) |
 
 This directory provides the following files:
 

@@ -28,7 +28,7 @@ Here `A = x1.permute(perm_x1)` and `Bmat = x2.permute(perm_x2)`. All transpose s
 | Tail block handling   | nd2nz zero padding on the way (column axis, c0 granularity: fp16/bf16=16, fp32=8). K tail blocks trim L0 movement and MMAD views by c0 alignment, and the GM side of K-major B is zero-padded to ceil_c0(K) (eliminating L1 row residue). M/N tail blocks are trimmed by the FIXPIPE source window to the actual extent (dst GM window tail-block aware), with arbitrary M/N/K values |
 | Multi-core parallelism   | The B×m_tiles×n_tiles tile grid is scheduled by linear stride (grid = min(total tile count, platform cube core count). For bsf>1, the [bsf, inner, m_tiles, n_tiles] decomposition table rebuilds batch coordinates without runtime division). The tile access order of bsf=1 is m-innermost (`[B, n_tiles, m_tiles]` decomposition table, measured 8% faster than n-innermost — L2 locality, semantically transparent) |
 | Inner axis limit   | When perm_x1=[1,0,2], B·K < 65536; otherwise K < 65536 (a conservative value of the ND2NZ on-the-way conversion limit. The DSL engine has no such limit in practice) |
-| Supported architecture   | NPU ARCH 3510 (Ascend 950PR / Ascend 950DT) |
+| Supported architecture   | NPU ARCH 3510 (Ascend 950PR&950DT series products) |
 
 ### Known Limitations (Differences from built-in)
 

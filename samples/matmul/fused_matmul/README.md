@@ -19,7 +19,7 @@ $$
 | Shape 范围 | M、N、K 均为 16～16384，支持非对齐尾块 |
 | 多核并行 | AIC 滑动窗口多核调度 + AIV epilogue，单 mixed kernel |
 | 核间流水 | cv_ub 跨核 RingBuffer 按 UB 容量选择 1/2 Buffer，逐 Tile 传递 FP32 中间结果 |
-| 支持架构 | NPU ARCH 3510（Ascend 950PR / Ascend 950DT） |
+| 支持架构 | NPU ARCH 3510（Ascend 950PR&950DT系列产品） |
 
 ## 实现结构
 
@@ -85,4 +85,4 @@ Golden 使用独立的 Torch FP64 实现，精度标准为
 
 ![fused_matmul_perf_compare](../../../docs/figures/fused_matmul.png)
 
-测试条件：Ascend 950，FP16 输入输出；相同输入下，Sample 使用 AOT，built-in 使用 ACLGraph；每次调用前清理 L2，msprof 采集 Kernel Duration，重复 15 次取中位数。
+测试条件：Ascend 950PR&950DT系列产品，FP16 输入输出；相同输入下，Sample 使用 AOT，built-in 使用 ACLGraph；每次调用前清理 L2，msprof 采集 Kernel Duration，重复 15 次取中位数。

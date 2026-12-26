@@ -1,6 +1,6 @@
 # FlashKDA
 
-Dependency version: CANNBot-DSL 0.8.0, targeting Ascend 950.
+Dependency version: CANNBot-DSL 0.8.0, targeting Ascend 950PR&950DT series products.
 
 A Kimi Delta Attention prefill fusion operator based on CANNBot-DSL, with one implementation shared by training and inference:
 
@@ -207,7 +207,7 @@ For TND, chunk states locate the first slot of each sequence by `token_start//64
 
 ## Constraints
 
-- Supports Ascend 950, `Dk=Dv=128`, `B>=1`, and sequence lengths greater than 0. Supports BNSD, BSND, TND, and unaligned tail blocks.
+- Supports Ascend 950PR&950DT series products, `Dk=Dv=128`, `B>=1`, and sequence lengths greater than 0. Supports BNSD, BSND, TND, and unaligned tail blocks.
 - The current implementation supports GQA and requires `1 <= Nqk <= Nv <= 96` and `Nv % Nqk == 0`.
 - Public inputs that participate in computation and validation must be contiguous. Device consistency among inputs is not validated. States, `A_log`, and `dt_bias` use FP32, and Q/K/V use BF16.
 - The TND prefix sum starts at 0, ends at T, and strictly increases. The valid lengths of BNSD/BSND must be within `[1,S]`.
@@ -250,7 +250,7 @@ The following keeps the measurement records of the inference and training versio
 
 ### Inference Version
 
-Measurement environment: Ascend 950 PR, cannbotdsl 0.8.0, PyTorch 2.10.0, CANN 9.2.1, 32 AICs.
+Measurement environment: Ascend 950PR, cannbotdsl 0.8.0, PyTorch 2.10.0, CANN 9.2.1, 32 AICs.
 
 `B=1`, `Nqk=Nv=96`, `S=16384`, `Dk=Dv=128`, BF16 inputs, FP32 states, and automatic template routing.
 
@@ -264,7 +264,7 @@ Each round warms up 50 times and samples 40 times, 3 rounds in total. The follow
 
 ### Training Forward Version
 
-Measurement environment: Ascend 950 PR, cannbotdsl 0.7.1, PyTorch 2.10.0, CANN 9.2.0, 32 AICs.
+Measurement environment: Ascend 950PR, cannbotdsl 0.7.1, PyTorch 2.10.0, CANN 9.2.0, 32 AICs.
 
 `B=1`, `Nqk=Nv=96`, `S=16384`, `Dk=Dv=128`, BF16 inputs, FP32 states, and automatic template routing.
 

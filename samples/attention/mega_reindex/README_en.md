@@ -2,7 +2,7 @@
 
 ## Operator Description
 
-`mega_reindex` is a single-kernel implementation of the DeepSeek V4.1 candidate consumption layer Indexer, targeting Ascend 950 and based on CANNBotDSL. The operator merges `QuantX → WQ_A → RMSNorm/QuantQr → WQ_B/RoPE/FP4 Quant → candidate constraint QK/Head Reduce → TopK` into one NPU kernel launch and outputs the compressed KV indexes used by sparse attention.
+`mega_reindex` is a single-kernel implementation of the DeepSeek V4.1 candidate consumption layer Indexer, targeting Ascend 950PR&950DT series products and based on CANNBotDSL. The operator merges `QuantX → WQ_A → RMSNorm/QuantQr → WQ_B/RoPE/FP4 Quant → candidate constraint QK/Head Reduce → TopK` into one NPU kernel launch and outputs the compressed KV indexes used by sparse attention.
 
 In the model configuration, L24, L28, L32, and L36 have the same Indexer structure: `hidden_size=5120`, `q_lora_rank=1280`, `index_n_heads=32`, `index_head_dim=128`, and `compress_ratio=1`. They jointly consume the candidate blocks and Index K published by L20. Therefore the four layers can reuse the same operator program, and only the activations and weights of each layer need to be passed in. The operator does not receive or hardcode the layer id.
 

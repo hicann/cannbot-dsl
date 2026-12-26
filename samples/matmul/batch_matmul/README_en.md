@@ -21,7 +21,7 @@ $$
 | Multi-core parallelism   | Linear stride scheduling over the flattened batch×M×N tile space (grid = min(total tile count, platform Cube core count, 28 for dav-3510), any batch count) |
 | Tail block handling   | nd2nz zero-padding along the way; K tail blocks are cropped with c0 alignment for the L0 copy and MMAD view (c0 = 32B/dtype: 16 for fp16/bf16 and 8 for fp32, which is the zero-padding granularity); when a K-major operand exists, the K loop upper bound is an integer multiple of base_k, and the host zero-pads the operands along K to that upper bound; M/N tail blocks are absorbed by the tile grid padding of C (FIXPIPE writes with the nominal tile size and then slices back), with arbitrary M/N/K values |
 | L2 hint    | Per-copy `l2_cache_ctl` strategy: A/B bypass by default and are enabled based on reuse analysis (cross-tile reread / broadcast), including the nd2nz direction + 128-element alignment guard; C is enabled by capacity; bias is always enabled |
-| Supported architectures   | NPU ARCH 3510 (Ascend 950PR / Ascend 950DT) |
+| Supported architectures   | NPU ARCH 3510 (Ascend 950PR&950DT series products) |
 
 ### Tiling (Aligned with the dav-3510 Mainline)
 
@@ -118,7 +118,7 @@ pytest test/matmul/batch_matmul/test_batch_matmul.py -v
 
 ## Performance Data
 
-Device-side kernel time based on msprof (each case repeated 20 times taking the minimum Task Duration, vs `torch.bmm/matmul`, Ascend 950, mainline tiling):
+Device-side kernel time based on msprof (each case repeated 20 times taking the minimum Task Duration, vs `torch.bmm/matmul`, Ascend 950PR&950DT series products, mainline tiling):
 
 ![batch_matmul_perf_compare](../../../figures/batch_matmul.png)
 

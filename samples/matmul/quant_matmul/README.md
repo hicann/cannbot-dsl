@@ -30,7 +30,7 @@ MXFP8 和 MXFP4 均沿 K 轴每 32 个数据使用一个 E8M0 Scale。公开 Sca
 | Buffer | 按 L1 容量和 MTE2/Cube 模型选择数据 2/3/4 Buffer；L0A/L0B 使用双缓冲；L0C 容量足够时使用双缓冲 |
 | UnitFlag | 中间 MMAD 使用 UnitFlag 2，最终 MMAD 与 FixPipe 使用 UnitFlag 3 |
 | L2 cache | 按矩阵复用情况自适应开关 |
-| 支持架构 | NPU ARCH 3510（Ascend 950PR / Ascend 950DT） |
+| 支持架构 | NPU ARCH 3510（Ascend 950PR&950DT系列产品） |
 
 算子由 Host 侧 tiling 推导 baseM/baseN/baseK、L1/L0 切分与 Buffer 参数，
 Device Kernel 采用自适应滑动窗口多核调度、AL1 full-load 和 L1/L0 ping-pong
@@ -140,7 +140,7 @@ HiFloat8 是 Ascend 支持的一种 8-bit 浮点数据格式，不等同于
 | Buffer | 按 L1 容量选择数据 2/4 Buffer；L0A/L0B 使用双缓冲；L0C 容量足够时使用双缓冲 |
 | L2 cache | 按矩阵复用情况自适应开关 |
 | UnitFlag | 中间 MMAD 使用 UnitFlag 2，最终 MMAD 与 FixPipe 使用 UnitFlag 3 |
-| 支持架构 | NPU ARCH 3510（Ascend 950PR / Ascend 950DT） |
+| 支持架构 | NPU ARCH 3510（Ascend 950PR&950DT系列产品） |
 
 ### 输入路径
 
@@ -336,7 +336,7 @@ pair，因此 Scale 的分组轴长度为 `ceil(K / 64)`，最后一维为 2。
 | Buffer | 按 L1 容量选择数据 2/3/4 Buffer；L0A/L0B 双缓冲；L0C 容量足够时双缓冲 |
 | UnitFlag | 中间 MMAD 使用 UnitFlag 2，最终 MMAD 与 FixPipe 使用 UnitFlag 3 |
 | L2 cache | 按矩阵复用情况自适应开关；原子累加出口 l2_cache_ctl=1 |
-| 支持架构 | NPU ARCH 3510（Ascend 950PR / Ascend 950DT） |
+| 支持架构 | NPU ARCH 3510（Ascend 950PR&950DT系列产品） |
 
 算子由 Host 侧 tiling 推导 baseM/baseN/baseK、L1/L0 切分与 Buffer 参数，
 Device Kernel 采用 K 三级窗口（scaleKL1 ⊇ kL1 ⊇ baseK）流水线，数据流为

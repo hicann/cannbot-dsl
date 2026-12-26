@@ -32,7 +32,7 @@ TopK candidates exclude the mandatory Sink/Window, and output indexes are unique
 | Fixed Retained Blocks | `initial_blocks=4` and `window_size=4` |
 | Sorting Precision | p1: FP32 scores / UINT32 key; p2: BF16 scores / UINT16 key; global indexes are all 32-bit |
 | Dynamic Budget | `0 < alpha ≤ 1`, with at most 256 items of regular TopK per row, excluding Sink/Window |
-| Supported Architectures | NPU ARCH 3510 (Ascend 950PR / Ascend 950DT) |
+| Supported Architectures | NPU ARCH 3510 (Ascend 950PR&950DT series products) |
 
 For the implementation, see [stem_indexer.py](stem_indexer.py). Before calling, use the independent
 [stem_indexer_metadata](stem_indexer_metadata.py) AICPU operator to generate metadata.

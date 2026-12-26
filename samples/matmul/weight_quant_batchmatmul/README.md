@@ -2,7 +2,7 @@
 
 基于 CANNBot-DSL 实现的权重量化矩阵乘算子（对齐主线 AscendC
 `WeightQuantBatchMatmulV2` 的 antiquant-MX 路径），激活 FP16、权重
-MXFP4（E2M1 + E8M0 per-32-group scale）、WeightNZ 布局，面向 Ascend 950。
+MXFP4（E2M1 + E8M0 per-32-group scale）、WeightNZ 布局，面向 Ascend 950PR&950DT系列产品。
 
 ## 算子介绍
 
@@ -27,7 +27,7 @@ $$
 | 反量化 | AIV VF：`vreinterpret_lanes(fp4x2)` + 4×`vcast`(P0..P3→bf16→f16) 硬件解码 + E8M0 `shl(23)` 位构造 + mode B 分形直写 zn |
 | 同步 | 框架 counter 系统从张量访问自动推导（0.5 时代手动 intra_block 屏障已废除） |
 | 稳定性 | `WQBMM_MAX_GRID=N` 绝对覆盖 grid（实验档/保守回退） |
-| 支持架构 | NPU ARCH 3510（Ascend 950PR / Ascend 950DT），cannbotdsl 0.8.0 |
+| 支持架构 | NPU ARCH 3510（Ascend 950PR&950DT系列产品），cannbotdsl 0.8.0 |
 
 数据流：A 走 AIC `nd2nz` GM→L1 直通；权重走 AIV
 `GM→UB(4份环)→V反量化→UB(zn)→MTE3→L1(双slot)→MTE1→L0B`；

@@ -32,7 +32,7 @@ TopK 候选不包含强制保留的 Sink/Window，输出索引不重复。
 | 固定保留块 | `initial_blocks=4`、`window_size=4` |
 | 排序精度 | p1：FP32 分数 / UINT32 key；p2：BF16 分数 / UINT16 key；全局索引均为32位 |
 | 动态预算 | `0 < alpha ≤ 1`，每行普通 TopK 最多256项，不包括 Sink/Window |
-| 支持架构 | NPU ARCH 3510（Ascend 950PR / Ascend 950DT） |
+| 支持架构 | NPU ARCH 3510（Ascend 950PR&950DT系列产品） |
 
 实现详见 [stem_indexer.py](stem_indexer.py)。调用前使用独立的
 [stem_indexer_metadata](stem_indexer_metadata.py) AICPU 算子生成 metadata。

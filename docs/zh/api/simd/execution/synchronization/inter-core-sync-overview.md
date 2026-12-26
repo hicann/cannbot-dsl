@@ -11,7 +11,7 @@
 | 同步需求 | 接口 |
 | --- | --- |
 | 指定参与同步的核及通知方向，读取方等待所有相关核写完数据 | [BlockSync](./block-sync.md)通过`arrive`发送通知，通过`wait`等待通知 |
-| 多轮计算复用一组缓冲区，需要分别记录每块缓冲区何时可读、何时可再次写入 | [GroupSync](./group-sync.md)按轮次统计写入和读取的完成次数 |
+| 多轮计算复用一组缓冲区，需要分别记录每块缓冲区何时可读、何时可再次写入 | [GroupSync（试验）](./group-sync.md)按轮次统计写入和读取的完成次数 |
 | AIV等待其他核更新GM中的标志 | [vec_busy_wait](./vec-busy-wait.md)轮询指定的GM元素，直到标志满足要求 |
 | Mix核函数中，下一阶段需要在所有核完成前一阶段后重新分配片上空间 | [stage_boundary_reset](./stage-boundary-reset.md)等待全部参与核，再重置片上资源的分配起点 |
 

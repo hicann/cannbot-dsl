@@ -2,7 +2,7 @@
 
 ## 产品支持情况
 
-- Ascend 950：支持。
+- Ascend 950PR&950DT系列产品：支持。
 
 ## 功能说明
 
@@ -138,7 +138,7 @@ DEVICE_ID=0 python3 -m pytest \
 
 以下为 2026-09-20 的上板测量结果：
 
-- 环境：Ascend 950（64 个 Vector 核），CANN 9.2.0，CANNBot-DSL，PyTorch / torch_npu 2.10。
+- 环境：Ascend 950PR&950DT系列产品（64 个 Vector 核），CANN 9.2.0，CANNBot-DSL，PyTorch / torch_npu 2.10。
 - 执行方式：使用本实现导出的 native 二进制，固定 `D = 7168`、BF16 `delta/gamma`、两个 epsilon 均为 `1e-6`。
 - 每个 shape 测量 3 轮，每轮预热 50 次、采样 200 次，共 600 个有效样本。复用输入缓冲区，不清空 L2；每次调用前恢复 `partial_block`。
 - 指标为 msprof 采集的设备端内核 `TaskDuration`，单位为微秒；不包含预热、输入恢复、精度校验或 Host 调用开销，不代表端到端延迟。

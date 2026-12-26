@@ -38,7 +38,7 @@ $$
 | 零物化 | 输入 tensorlist 原样传入 kernel，不做 cat/stack/contiguous |
 | 多核并行 | 自适应滑动窗口多核调度 + 偶数行 N 反转，count 跨组负载均衡 |
 | L2 cache | 按矩阵复用情况自适应开关（逐组判定尾部小组） |
-| 支持架构 | NPU ARCH 3510（Ascend 950PR / Ascend 950DT） |
+| 支持架构 | NPU ARCH 3510（Ascend 950PR&950DT系列产品） |
 
 算子结构：host 侧 `GmmTiling` 推导 baseM/baseN/baseK、
 L1/L0 切分与 double buffer 参数；device kernel

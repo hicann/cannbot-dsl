@@ -1,6 +1,6 @@
 # attn_prologue
 
-An MXFP8 attention prologue fusion operator based on CANNBotDSL, targeting Ascend 950.
+An MXFP8 attention prologue fusion operator based on CANNBotDSL, targeting Ascend 950PR&950DT series products.
 A single MIX kernel completes QA/KV projection, RMSNorm, QR dynamic quantization, QB projection, tail RoPE, and KV cache write-back.
 The fixed production dimensions are `(H,R,D,Dr)=(5120,1280,512,64)`. The Q head count `N` supports 16 and 64, and `T=batch*sequence` generalization supports both decode and prefill.
 

@@ -2,7 +2,7 @@
 
 ## Applicable Products
 
-- Ascend 950: Supported.
+- Ascend 950PR&950DT series products: Supported.
 
 ## Description
 
@@ -202,7 +202,7 @@ python -m pytest -q test/attention/flash_kda_cp_preprocess/test_flash_kda_cp_pre
 
 ## Performance
 
-Measurement environment: Ascend 950 PR, CANN 9.2.0, 32 AICs / 64 AIVs.
+Measurement environment: Ascend 950PR, CANN 9.2.0, 32 AICs / 64 AIVs.
 The following table lists the Task Duration of the independent kernel in μs; four interleaved rounds are compared, with each group warmed up 3 times and sampled 8 times, taking the median of the group medians.
 Before each warm-up and sampling, 1 GiB software L2 eviction and synchronization complete; eviction, metadata, Host, and external prefix scans are excluded from the durations.
 

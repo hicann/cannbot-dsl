@@ -28,7 +28,7 @@ $$
 | mask_mode | 0=无 mask，3=right-context causal |
 | GQA | 支持；`N1 % N2 == 0`，且 `1 <= N1/N2 <= 16` |
 | D | 128 |
-| 支持架构 | NPU ARCH 3510（Ascend 950PR / Ascend 950DT） |
+| 支持架构 | NPU ARCH 3510（Ascend 950PR&950DT系列产品） |
 
 Kernel 将两个 128-token 稀疏 KV 块组合为一个 256-wide 宏块，依次完成 QK、反量化、mask、在线 Softmax、P 量化和 PV。奇数块、KV 尾块及空稀疏任务均有独立边界处理。
 

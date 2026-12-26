@@ -6,7 +6,7 @@ and selects TopK tokens. It can also output candidate blocks for
 
 ## Operator Introduction
 
-Supports Ascend 950PR / Ascend 950DT.
+Supports Ascend 950PR&950DT series products.
 
 QLI is used for pre-processing of sparse attention in inference scenarios. It computes correlations between the current Queries and context Keys
 and selects the indexes of key tokens for subsequent sparse attention. The input Q/K have completed MXFP4 quantization.

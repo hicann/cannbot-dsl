@@ -6,7 +6,7 @@
 
 ## 算子介绍
 
-支持 Ascend 950PR / Ascend 950DT。
+支持 Ascend 950PR&950DT系列产品。
 
 QLI 用于推理场景中稀疏 Attention 的前处理：对当前 Query 与上下文 Key 计算相关性，
 选出关键 token 的索引，供后续稀疏 Attention 使用。输入 Q/K 已完成 MXFP4 量化，

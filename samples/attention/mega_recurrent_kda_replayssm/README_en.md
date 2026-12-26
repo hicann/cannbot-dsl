@@ -4,7 +4,7 @@ Dependency version: CANNBot-DSL 0.8.0.
 
 ## Applicable Products
 
-- Ascend 950.
+- Ascend 950PR&950DT series products.
 - TP4, TP8, and TP16; the model batch is 1 to 32, with `S=8`, `H=7168`, and a head dimension of 128.
 - AIC core counts: 8, 16, 24, 28, and 32 are supported; the operator checks both the physical AIC/AIV core counts and the valid quota of the current stream, and selects the maximum supported core count within the safe range; at least 8 AICs and 16 AIVs are required.
 
@@ -200,7 +200,7 @@ ReplaySSM checks Conv, U/K/decay, checkpoint invariance, and the Commit state of
 
 ## Performance
 
-The test device is Ascend 950, with CANN 9.2.0-beta.2.
+The test device is Ascend 950PR&950DT series products, with CANN 9.2.0-beta.2.
 
 Performance tests cover TP4/8/16 × model batch 1/8/16/32 × 8/16/24/32 AICs, with 48 representative points in total, and all precision checks pass. The core count in the table is the AIC count, and the corresponding AIV quota is twice that; the 32 AIC column uses 32 AICs / 64 AIVs.
 

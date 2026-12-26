@@ -1,4 +1,4 @@
-# GroupSync.commit
+# GroupSync.commit（试验）
 
 ## 产品支持情况
 
@@ -25,6 +25,9 @@ commit(ticket: GroupSyncTicket) -> None
 无返回值。
 
 ## 约束说明
+
+> [!CAUTION]注意
+> 该接口在后续版本可能存在变更，暂不支持应用于生产环境。
 
 - 在核函数的VF区域外调用。调用`commit`前，须保证写入已完成，且数据对读取方可见。
 - `acquire`和`commit`一一对应。不要对同一个`ticket`重复调用`commit`。

@@ -2,7 +2,7 @@
 
 通过 NPU 的 AICPU 执行 Sparse Flash MLA 分核，生成主算子通用分支使用的
 `int32[1024]` metadata。公开参数与 ops-transformer 的
-`SparseFlashMlaMetadata` 对齐，当前目标仅支持 Ascend 950/A5。
+`SparseFlashMlaMetadata` 对齐，当前目标仅支持 Ascend 950PR&950DT系列产品。
 
 ## 算子介绍
 

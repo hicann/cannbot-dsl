@@ -2,7 +2,7 @@
 
 ## Applicable Products
 
-- Ascend 950: Supported, implemented with SIMT
+- Ascend 950PR&950DT series products: Supported, implemented with SIMT
 
 ## Description
 

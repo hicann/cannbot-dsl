@@ -1,6 +1,6 @@
 # Cross Entropy loss / LSE
 
-Ascend950（dav-3510）的逐行交叉熵前向和显式反向样例，使用 CANNBot-DSL SIMD 向量接口。
+Ascend 950PR&950DT系列产品（dav-3510）的逐行交叉熵前向和显式反向样例，使用 CANNBot-DSL SIMD 向量接口。
 
 ```python
 from samples.vector.cross_entropy.cross_entropy import (

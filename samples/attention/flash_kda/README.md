@@ -1,6 +1,6 @@
 # FlashKDA
 
-依赖版本：CANNBot-DSL 0.8.0，面向 Ascend 950。
+依赖版本：CANNBot-DSL 0.8.0，面向 Ascend 950PR&950DT系列产品。
 
 基于 CANNBot-DSL 的 Kimi Delta Attention prefill 融合算子，训练和推理共用实现：
 
@@ -207,7 +207,7 @@ TND 的 chunk 状态按 `token_start//64 + logical_batch` 定位各序列首槽�
 
 ## 约束说明
 
-- 支持 Ascend 950，`Dk=Dv=128`，`B>=1`，序列长度大于 0；支持 BNSD、BSND、TND 和非对齐尾块。
+- 支持 Ascend 950PR&950DT系列产品，`Dk=Dv=128`，`B>=1`，序列长度大于 0；支持 BNSD、BSND、TND 和非对齐尾块。
 - 当前实现支持 GQA，要求 `1 <= Nqk <= Nv <= 96` 且 `Nv % Nqk == 0`。
 - 参与计算和校验的公开输入必须连续；不校验输入之间的设备一致性。状态、`A_log`、`dt_bias` 使用 FP32，Q/K/V 使用 BF16。
 - TND 前缀和首项为 0、末项为 T，严格递增；BNSD/BSND 的有效长度必须在 `[1,S]` 内。
@@ -250,7 +250,7 @@ graph.replay()
 
 ### 推理版本
 
-测量环境：Ascend 950 PR，cannbotdsl 0.8.0、PyTorch 2.10.0、CANN 9.2.1，32 个 AIC。
+测量环境：Ascend 950PR，cannbotdsl 0.8.0、PyTorch 2.10.0、CANN 9.2.1，32 个 AIC。
 
 `B=1`、`Nqk=Nv=96`、`S=16384`、`Dk=Dv=128`，BF16 输入、FP32 状态，使用自动模板路由。
 
@@ -264,7 +264,7 @@ graph.replay()
 
 ### 训练前向版本
 
-测量环境：Ascend 950 PR，cannbotdsl 0.7.1、PyTorch 2.10.0、CANN 9.2.0，32 个 AIC。
+测量环境：Ascend 950PR，cannbotdsl 0.7.1、PyTorch 2.10.0、CANN 9.2.0，32 个 AIC。
 
 `B=1`、`Nqk=Nv=96`、`S=16384`、`Dk=Dv=128`，BF16 输入、FP32 状态，使用自动模板路由。
 

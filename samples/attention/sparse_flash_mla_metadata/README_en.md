@@ -2,7 +2,7 @@
 
 The AICPU on the NPU performs Sparse Flash MLA core splitting and generates the
 `int32[1024]` metadata used by the general branch of the main operator. The public parameters are aligned with
-`SparseFlashMlaMetadata` of ops-transformer, and the current target supports only Ascend 950/A5.
+`SparseFlashMlaMetadata` of ops-transformer, and the current target supports only Ascend 950PR&950DT series products.
 
 ## Operator Introduction
 

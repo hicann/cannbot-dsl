@@ -2,7 +2,7 @@
 
 This is a weight-quantized matrix multiplication operator implemented based on CANNBot-DSL (aligned with the antiquant-MX path of the mainline AscendC
 `WeightQuantBatchMatmulV2`), with FP16 activation, MXFP4 weight
-(E2M1 + E8M0 per-32-group scale), and the WeightNZ layout, targeting Ascend 950.
+(E2M1 + E8M0 per-32-group scale), and the WeightNZ layout, targeting Ascend 950PR&950DT series products.
 
 ## Operator Introduction
 
@@ -27,7 +27,7 @@ data items along the K axis; `x` is the FP16 activation. L0C accumulates in FP32
 | Dequantization | AIV VF: `vreinterpret_lanes(fp4x2)` + 4×`vcast` (P0..P3→bf16→f16) hardware decoding + E8M0 `shl(23)` bit construction + mode B fractal direct zn write |
 | Synchronization | The framework counter system is automatically inferred from tensor accesses (the manual intra_block barrier of the 0.5 era has been removed) |
 | Stability | `WQBMM_MAX_GRID=N` absolutely overrides the grid (experimental tier / conservative fallback) |
-| Supported architectures | NPU ARCH 3510 (Ascend 950PR / Ascend 950DT), cannbotdsl 0.8.0 |
+| Supported architectures | NPU ARCH 3510 (Ascend 950PR&950DT series products), cannbotdsl 0.8.0 |
 
 Data flow: A goes through the AIC `nd2nz` GM→L1 direct path; the weight goes through the AIV
 `GM→UB(*4-copy ring*)→*V dequantization*→UB(zn)→MTE3→L1(*dual slot*)→MTE1→L0B`;

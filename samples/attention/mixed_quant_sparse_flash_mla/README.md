@@ -1,6 +1,6 @@
 # Mixed Quant Sparse Flash MLA
 
-基于 CANNBotDSL 实现的混合量化稀疏 MLA（MQSMLA）算子，面向 Ascend 950
+基于 CANNBotDSL 实现的混合量化稀疏 MLA（MQSMLA）算子，面向 Ascend 950PR&950DT系列产品
 （NPU ARCH 3510）。V1 的 AICore 主 Kernel 消费独立 AICPU 算子生成的
 `int32[1024]` metadata，输出由调用方预分配。
 
@@ -95,7 +95,7 @@ Softmax sink；支持整行分核与 metadata 指定的 FlashDecode 分片归约
 | quant_mode   | 固定为 1                                            |
 | metadata     | 必填，INT32`[1024]`                               |
 | LSE          | 启用时为 FP32`[1,T1,64]`；否则为 FP32 `[0]`     |
-| 支持架构     | NPU ARCH 3510（Ascend 950）                         |
+| 支持架构     | NPU ARCH 3510（Ascend 950PR&950DT系列产品）                         |
 
 每个 KV token 的 512 个量化值按 `nope[448] -> rope[64]` 排列，随后存放
 BF16 scale。FP8 使用 512 个数据字节和 32 个 scale 字节；FP4 使用 256 个

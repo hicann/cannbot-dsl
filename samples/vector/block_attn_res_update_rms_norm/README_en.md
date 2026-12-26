@@ -2,7 +2,7 @@
 
 ## Applicable Products
 
-- Ascend 950: Supported.
+- Ascend 950PR&950DT series products: Supported.
 
 ## Description
 
@@ -138,7 +138,7 @@ The precision criterion is `np.isclose(rtol=0.001, atol=0)`, with the proportion
 
 The following are the on-board measurement results of 2026-09-20:
 
-- Environment: Ascend 950 (64 Vector cores), CANN 9.2.0, CANNBot-DSL, PyTorch / torch_npu 2.10.
+- Environment: Ascend 950PR&950DT series products (64 Vector cores), CANN 9.2.0, CANNBot-DSL, PyTorch / torch_npu 2.10.
 - Execution method: uses the native binary exported by this implementation, with fixed `D = 7168`, BF16 `delta/gamma`, and both epsilons of `1e-6`.
 - Each shape is measured for 3 rounds, with 50 warmups and 200 samples per round, 600 valid samples in total. Input buffers are reused and L2 is not cleared; `partial_block` is restored before each call.
 - The metric is the device kernel `TaskDuration` collected by msprof, in microseconds; it excludes warm-up, input restoration, precision validation, or Host call overheads and does not represent end-to-end latency.

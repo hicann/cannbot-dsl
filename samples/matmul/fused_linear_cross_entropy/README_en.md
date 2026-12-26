@@ -1,13 +1,13 @@
 # Fused Linear Projection and Cross Entropy (Cube → Vector)
 
-An Ascend 950 CANNBot-DSL sample. The projection tiles of BF16 `X[M,H] @ W[V,H].T` are handed directly to row-wise CE. The forward returns FP32 loss/LSE, and the backward recomputes the projection and returns BF16 `dlogits`, with no need to materialize the FP32 logits matrix.
+An Ascend 950PR&950DT series products CANNBot-DSL sample. The projection tiles of BF16 `X[M,H] @ W[V,H].T` are handed directly to row-wise CE. The forward returns FP32 loss/LSE, and the backward recomputes the projection and returns BF16 `dlogits`, with no need to materialize the FP32 logits matrix.
 
 ## Operator Introduction
 Valid rows reduce along the vocabulary axis `V`: $z_{ij}=\sum_kX_{ik}W_{jk},\ L_i=\log\sum_je^{z_{ij}},\ \ell_i=L_i-z_{i,t_i},\ d_{ij}=g_i(e^{z_{ij}-L_i}-\mathbf1[j=t_i])$, where `t_i` is the label and `g_i` is the upstream gradient.
 
 Large vocabularies are blocked with `BM=128, BN=256, BK=128`. The FP32 tiles of the Cube L0C are handed through Fixpipe to two Vector UBs in rotation. The forward accumulates shard max/sum/target logits and finalizes, and the backward recomputes tiles and writes `dlogits`. The handoff ring of each Vector core occupies 128 KiB of UB, the forward state occupies 8 KiB, and the backward output occupies 32 KiB (excluding compiler temporary space). M512/V155648 saves a total of 608 MiB of logical write/read of complete logits, which is not the measured HBM traffic. Small vocabularies with a single shard do not call finalize.
 
-## Quick Start (Repository Root Directory, Ascend 950)
+## Quick Start (Repository Root Directory, Ascend 950PR&950DT series products)
 
 ```bash
 PYTHONPATH=samples/matmul/fused_linear_cross_entropy python3 - <<'PY'

@@ -1,6 +1,6 @@
 # attn_prologue
 
-基于 CANNBotDSL 的 MXFP8 attention prologue 融合算子，面向 Ascend 950。
+基于 CANNBotDSL 的 MXFP8 attention prologue 融合算子，面向 Ascend 950PR&950DT系列产品。
 在一个 MIX kernel 中完成 QA/KV 投影、RMSNorm、QR 动态量化、QB 投影、尾部 RoPE 和 KV cache 写回。
 固定生产维度为 `(H,R,D,Dr)=(5120,1280,512,64)`，Q head 数 `N` 支持 16 和 64，支持 decode / prefill 的 `T=batch*sequence` 泛化。
 

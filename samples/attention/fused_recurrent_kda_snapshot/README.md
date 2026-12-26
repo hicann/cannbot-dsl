@@ -2,7 +2,7 @@
 
 依赖版本：CANNBot-DSL 0.8.0。
 
-基于 CANNBot-DSL 的 Kimi Delta Attention decode 融合算子，面向 Ascend 950。实现位于 [`fused_recurrent_kda_snapshot.py`](fused_recurrent_kda_snapshot.py)，公开 Python 函数名为 `fused_recurrent_kda`。算子从 state pool 读取初态，计算本轮全部候选 token，并为每个 token 保存完整递归状态快照。
+基于 CANNBot-DSL 的 Kimi Delta Attention decode 融合算子，面向 Ascend 950PR&950DT系列产品。实现位于 [`fused_recurrent_kda_snapshot.py`](fused_recurrent_kda_snapshot.py)，公开 Python 函数名为 `fused_recurrent_kda`。算子从 state pool 读取初态，计算本轮全部候选 token，并为每个 token 保存完整递归状态快照。
 
 ## 功能说明
 
@@ -149,7 +149,7 @@ Python 函数返回 `(state, out)`。
 
 ## 约束说明
 
-- 支持 Ascend 950；`B>0`、序列长度为正，`1<=N<=96`，`Dk=Dv=128`。Q/K/V 头数必须相同。
+- 支持 Ascend 950PR&950DT系列产品；`B>0`、序列长度为正，`1<=N<=96`，`Dk=Dv=128`。Q/K/V 头数必须相同。
 - 所有公开输入张量必须连续并位于同一 NPU，dtype 和 shape 须满足上表。
 - BSND/BNSD 要求 `C>=B*S`；TND 要求 `C>=T`。`ssm_state_indices` 的每项须位于 `[0,C)`，同一次调用中使用互不重复的槽位，避免快照覆盖或跨序列读写冲突。
 - `num_accepted_tokens[b]` 须位于 `[0,L_b]`。它用于选择历史快照，不表示本轮只计算这些 token。

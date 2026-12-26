@@ -5,7 +5,7 @@ Query, computes weighted correlations, and selects TopK tokens.
 
 ## Operator Introduction
 
-Supports Ascend 950PR / Ascend 950DT.
+Supports Ascend 950PR&950DT series products.
 
 QSLI is used for token index selection of sparse attention. Unlike QLI, which traverses the context,
 it reads only the Keys covered by candidate logical blocks. Candidates can be output by QLI or provided by the caller.

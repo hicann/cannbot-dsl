@@ -36,7 +36,7 @@ $$
 | TopK | 每行最多选择 512 个压缩块，压缩比例及 TopK 上限不可配置 |
 | 输入布局 | 稠密 `torch.strided` Tensor，不支持稀疏或嵌套 Tensor；Q/K 自动连续化 |
 | 输出 | `[T,2052]`，前 2051 列存索引，第 2051 列存有效长度，未使用索引填 `-1` |
-| 支持架构 | NPU ARCH 3510（Ascend 950PR / Ascend 950DT） |
+| 支持架构 | NPU ARCH 3510（Ascend 950PR&950DT系列产品） |
 
 实现详见 `qsa_indexer.py`。调度信息由独立的
 [QSA Indexer Metadata](README_metadata.md) 算子生成。

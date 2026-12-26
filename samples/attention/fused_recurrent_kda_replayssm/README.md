@@ -2,7 +2,7 @@
 
 依赖版本：CANNBot-DSL 0.8.0。
 
-基于 CANNBot-DSL 的独立 ReplaySSM verify 算子，面向 Ascend 950。实现位于 [`fused_recurrent_kda_replayssm.py`](fused_recurrent_kda_replayssm.py)。算子从只读 FP32 checkpoint 计算全部候选 token，返回 KDA 输出，并写出后续 Commit 使用的 replay record。
+基于 CANNBot-DSL 的独立 ReplaySSM verify 算子，面向 Ascend 950PR&950DT系列产品。实现位于 [`fused_recurrent_kda_replayssm.py`](fused_recurrent_kda_replayssm.py)。算子从只读 FP32 checkpoint 计算全部候选 token，返回 KDA 输出，并写出后续 Commit 使用的 replay record。
 
 ## 功能说明
 
@@ -169,7 +169,7 @@ Verify 返回一个 `out` 张量，三个 replay record 通过传入的缓冲区
 
 ## 约束说明
 
-- 支持 Ascend 950；`B>0`、序列长度为正，`1<=N<=96`，`Dk=Dv=128`。Q/K/V 头数必须相同。
+- 支持 Ascend 950PR&950DT系列产品；`B>0`、序列长度为正，`1<=N<=96`，`Dk=Dv=128`。Q/K/V 头数必须相同。
 - 所有张量必须连续并位于同一 NPU，dtype 和 shape 须满足上表。三个 replay record 使用独立缓冲区，容量和 shape 必须一致。
 - BSND/BNSD 的物理 batch 数必须与 `recurrent_state` 一致；TND 的 `cu_seqlens` 必须为 int32 `[B+1]`，从 0 严格递增到 `T`，每条序列的长度不得超过 `S`。NPU 前缀和的数值由调用方保证合法。
 - `scale` 必须有限，`lower_bound` 必须位于 `[-5,0]`。序列长度按实际输入与记录容量确定，不固定为 8。

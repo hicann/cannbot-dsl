@@ -1,6 +1,6 @@
 # Cross Entropy loss / LSE
 
-A row-wise cross entropy forward and explicit backward sample on Ascend950 (dav-3510), using CANNBot-DSL SIMD vector APIs.
+A row-wise cross entropy forward and explicit backward sample on Ascend 950PR&950DT series products (dav-3510), using CANNBot-DSL SIMD vector APIs.
 
 ```python
 from samples.vector.cross_entropy.cross_entropy import (

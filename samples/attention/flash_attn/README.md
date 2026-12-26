@@ -19,7 +19,7 @@ $$
 | GQA | 支持，N1 须为 N2 的整数倍 |
 | D | 64、128、256（Q/K/V 的 D 相同） |
 | Paged KV | PA_BNBD、PA_BBND、PA_NZ |
-| 支持架构 | NPU ARCH 3510（Ascend 950PR / Ascend 950DT） |
+| 支持架构 | NPU ARCH 3510（Ascend 950PR&950DT系列产品） |
 
 本目录提供以下文件：
 

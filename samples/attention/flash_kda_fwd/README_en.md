@@ -1,6 +1,6 @@
 # FlashKDA Fwd
 
-A Kimi Delta Attention training forward operator based on CANNBot-DSL, targeting Ascend 950. The public entry is located at [`flash_kda_fwd.py`](flash_kda_fwd.py), and the companion AICPU scheduling is located at [`flash_kda_fwd_metadata.py`](flash_kda_fwd_metadata.py). Generate the metadata first, then compute the sequence outputs, states, and caches required for backward.
+A Kimi Delta Attention training forward operator based on CANNBot-DSL, targeting Ascend 950PR&950DT series products. The public entry is located at [`flash_kda_fwd.py`](flash_kda_fwd.py), and the companion AICPU scheduling is located at [`flash_kda_fwd_metadata.py`](flash_kda_fwd_metadata.py). Generate the metadata first, then compute the sequence outputs, states, and caches required for backward.
 
 ## Description
 
@@ -156,7 +156,7 @@ For TND, chunk caches locate the first slot of each sequence by `token_start//64
 
 ## Constraints
 
-- Supports Ascend 950, `Dk=Dv=128`, `B>=1`, and sequence lengths greater than 0. Supports BNSD, BSND, TND, and unaligned tail blocks.
+- Supports Ascend 950PR&950DT series products, `Dk=Dv=128`, `B>=1`, and sequence lengths greater than 0. Supports BNSD, BSND, TND, and unaligned tail blocks.
 - The current implementation supports GQA and requires `1 <= Nqk <= Nv <= 96` and `Nv % Nqk == 0`.
 - Public inputs must be contiguous and on the same device. States, `A_log`, and `dt_bias` use FP32, and Q/K/V use BF16.
 - The TND prefix sum starts at 0, ends at T, and strictly increases. The valid lengths of BNSD/BSND must be within `[1,S]`.
@@ -181,7 +181,7 @@ The default tolerance is `atol=rtol=5e-3`.
 
 The following keeps the measurement records of the original version and does not represent re-measured results after this round of changes.
 
-Measurement environment: Ascend 950 PR, cannbotdsl 0.7.1, PyTorch 2.10.0, CANN 9.2.0, 32 AICs.
+Measurement environment: Ascend 950PR, cannbotdsl 0.7.1, PyTorch 2.10.0, CANN 9.2.0, 32 AICs.
 
 `B=1`, `Nqk=Nv=96`, `S=16384`, `Dk=Dv=128`, BF16 inputs, FP32 states, and `template="auto"`.
 

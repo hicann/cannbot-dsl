@@ -21,7 +21,7 @@ $$
 | 多核并行   | 展平 batch×M×N tile 空间线性 stride 调度（grid = min(tile 总数, 平台 cube 核数，dav-3510 为 28)，batch 数任意） |
 | 尾块处理   | nd2nz 随路零填充；K 尾块按 c0 对齐裁剪 L0 搬运与 MMAD 视图（c0 = 32B/dtype：fp16/bf16 为 16、fp32 为 8，即零填充的粒度）；含 K-major 操作数时 K 循环上界取 base_k 的整倍数，host 侧将操作数沿 K 补零到该上界；M/N 尾块由 C 的 tile 网格 padding 吸收（FIXPIPE 按名义 tile 尺寸写出后切片还原），M/N/K 任意值 |
 | L2 hint    | 逐 copy `l2_cache_ctl` 策略：A/B 默认旁路、按复用分析（跨 tile 重读 / broadcast）使能，含 nd2nz 方向 + 128 元素对齐守卫；C 按容量使能；bias 恒使能 |
-| 支持架构   | NPU ARCH 3510（Ascend 950PR / Ascend 950DT） |
+| 支持架构   | NPU ARCH 3510（Ascend 950PR&950DT系列产品） |
 
 ### Tiling（对齐 dav-3510 主线）
 
@@ -118,7 +118,7 @@ pytest test/matmul/batch_matmul/test_batch_matmul.py -v
 
 ## 性能数据
 
-基于 msprof 的设备侧 kernel 时间（每用例重复 20 次取 Task Duration 最小值，vs `torch.bmm/matmul`，Ascend 950，主线 tiling）：
+基于 msprof 的设备侧 kernel 时间（每用例重复 20 次取 Task Duration 最小值，vs `torch.bmm/matmul`，Ascend 950PR&950DT系列产品，主线 tiling）：
 
 ![batch_matmul_perf_compare](../../../figures/batch_matmul.png)
 

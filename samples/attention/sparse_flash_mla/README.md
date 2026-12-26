@@ -1,6 +1,6 @@
 # Sparse Flash MLA
 
-基于 CANNBotDSL 实现的非量化 Sparse Flash MLA（SMLA）算子，面向 Ascend 950
+基于 CANNBotDSL 实现的非量化 Sparse Flash MLA（SMLA）算子，面向 Ascend 950PR&950DT系列产品
 （NPU ARCH 3510）。公共接口 `sparse_flash_mla()` 根据输入自动选择 N64 稀疏分支
 或通用分支，完成 QK、在线 Softmax、PV 累加及输出写回。
 

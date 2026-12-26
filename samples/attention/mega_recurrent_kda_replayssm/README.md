@@ -4,7 +4,7 @@
 
 ## 产品支持情况
 
-- Ascend 950。
+- Ascend 950PR&950DT系列产品。
 - TP4、TP8、TP16；模型 batch 为 1～32，`S=8`、`H=7168`、head dimension 为 128。
 - AIC 核数：支持 8、16、24、28、32；同时检查物理 AIC/AIV 核数和当前 stream 的有效配额，选择安全范围内的最大支持核数；至少需要 8 AIC 和 16 AIV。
 
@@ -201,7 +201,7 @@ ReplaySSM 检查 Conv、U/K/decay、checkpoint 不变性，以及 accepted 0～8
 
 ## 性能
 
-测试设备为 Ascend 950，CANN 9.2.0-beta.2。
+测试设备为 Ascend 950PR&950DT系列产品，CANN 9.2.0-beta.2。
 
 性能测试覆盖 TP4/8/16 × 模型 batch 1/8/16/32 × 8/16/24/32 AIC，共 48 个代表点，精度检查全部通过。表中核数为 AIC 数，对应 AIV 配额为其两倍；32 AIC 列使用 32 AIC / 64 AIV。
 

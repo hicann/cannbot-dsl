@@ -25,7 +25,7 @@ $$
 | D | 128 |
 | 分块 | Q tile 128 行，KV tile 256 行，物理 cache block 128 行 |
 | 变长输入 | TND 支持不同 batch 长度和非整块尾部 |
-| 支持架构 | NPU ARCH 3510（Ascend 950PR / Ascend 950DT） |
+| 支持架构 | NPU ARCH 3510（Ascend 950PR&950DT系列产品） |
 
 实现详见 [flash_attn_fp8_fullquant.py](flash_attn_fp8_fullquant.py)。分核区间和序列边界由 Host tiling 根据 shape、核数及 Host 长度参数生成。
 

@@ -2,7 +2,7 @@
 
 ## 算子说明
 
-`mega_reindex` 是面向 Ascend 950、基于 CANNBotDSL 的 DeepSeek V4.1 候选消费层 Indexer 单 kernel 实现。算子把 `QuantX → WQ_A → RMSNorm/QuantQr → WQ_B/RoPE/FP4 Quant → 候选约束 QK/Head Reduce → TopK` 合并为一次 NPU kernel launch，输出稀疏注意力使用的压缩 KV 索引。
+`mega_reindex` 是面向 Ascend 950PR&950DT系列产品、基于 CANNBotDSL 的 DeepSeek V4.1 候选消费层 Indexer 单 kernel 实现。算子把 `QuantX → WQ_A → RMSNorm/QuantQr → WQ_B/RoPE/FP4 Quant → 候选约束 QK/Head Reduce → TopK` 合并为一次 NPU kernel launch，输出稀疏注意力使用的压缩 KV 索引。
 
 模型配置中 L24、L28、L32、L36 具有相同的 Indexer 结构：`hidden_size=5120`、`q_lora_rank=1280`、`index_n_heads=32`、`index_head_dim=128`、`compress_ratio=1`，并共同消费 L20 发布的候选块和 Index K。因此四层可复用同一算子程序，只需传入各层自己的激活和权重。算子不接收或硬编码 layer id。
 

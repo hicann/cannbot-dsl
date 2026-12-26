@@ -25,7 +25,7 @@ Here `m`, `l`, and `acc` are updated online per KV block, representing the runni
 | D | 128 |
 | Tiling | Q tile 128 rows, KV tile 256 rows, physical cache block 128 rows |
 | Variable-length input | TND supports different batch lengths and non-full-block tails |
-| Supported architecture | NPU ARCH 3510 (Ascend 950PR / Ascend 950DT) |
+| Supported architecture | NPU ARCH 3510 (Ascend 950PR&950DT series products) |
 
 For implementation details, see [flash_attn_fp8_fullquant.py](flash_attn_fp8_fullquant.py). The Host tiling generates core partition ranges and sequence boundaries based on the shape, core count, and Host length parameters.
 

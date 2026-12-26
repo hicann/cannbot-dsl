@@ -22,7 +22,7 @@ $$
 | 输入 | 二维 contiguous 矩阵 |
 | 多核并行 | 自适应滑动窗口多核调度 |
 | L2 cache | 按矩阵复用情况自适应开关 |
-| 支持架构 | NPU ARCH 3510（Ascend 950PR / Ascend 950DT） |
+| 支持架构 | NPU ARCH 3510（Ascend 950PR&950DT系列产品） |
 
 算子由 host 侧 tiling 推导 baseM/baseN/baseK、L1/L0 切分与 double buffer 参数，device kernel 采用自适应滑动窗口多核调度 + L1/L0 ping-pong 流水线，数据流为 GM → L1（MTE2）→ L0A/L0B（MTE1）→ MMAD（M）→ L0C → GM（FIXPIPE）。实现详见 `matmul.py`。
 
@@ -88,7 +88,7 @@ Stream-K 实现采用 DP + SK 混合调度：
 | 调度策略 | AIC 负责 DP/SK tile 计算，AIV 负责 workspace reduce |
 | L2 cache | 按矩阵复用情况自适应开关 |
 | 滑动窗口 | 纯 DP 路径启用 slide window + 行反转 |
-| 支持架构 | NPU ARCH 3510（Ascend 950PR / Ascend 950DT） |
+| 支持架构 | NPU ARCH 3510（Ascend 950PR&950DT系列产品） |
 
 ### 快速开始
 

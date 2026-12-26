@@ -2,7 +2,7 @@
 
 ## Applicable Products
 
-- Ascend 950PR / Ascend 950DT: Supported
+- Ascend 950PR&950DT series products: Supported
 
 ## Description
 

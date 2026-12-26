@@ -106,6 +106,6 @@ SIMT线程之间的协作见[同步与内存栅栏](../../../simt/synchronizatio
 | 接口 | 用途 |
 | --- | --- |
 | [BlockSync](./block-sync.md) | 按`scenario`指定的范围进行核间同步。生产者调用[arrive](./block-sync-arrive.md)发送通知，消费者调用[wait](./block-sync-wait.md)等待通知 |
-| [GroupSync](./group-sync.md) | 在GM工作空间`workspace`中记录各块缓冲区的写入和读取完成次数，支持多轮复用缓冲区 |
+| [GroupSync（试验）](./group-sync.md) | 在GM工作空间`workspace`中记录各块缓冲区的写入和读取完成次数，支持多轮复用缓冲区 |
 
 后续版本会废弃的同步接口及其替换方法见[其他同步接口](./other/overview.md)。

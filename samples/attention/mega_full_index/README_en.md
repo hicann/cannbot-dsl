@@ -1,13 +1,13 @@
 # mega_full_index
 
-This is the fused operator of the Layer-20 Indexer of DeepSeek V4.1 implemented based on CANNBotDSL, targeting Ascend 950
+This is the fused operator of the Layer-20 Indexer of DeepSeek V4.1 implemented based on CANNBotDSL, targeting Ascend 950PR&950DT series products
 (ARCH 3510). One MIX kernel launch completes Indexer Prologue QW, Indexer Prologue K,
 and Quant Lightning Indexer (QLI): it generates quantized Q and head weights, updates the K cache,
 computes token scores, and outputs Top-512 indexes and candidate blocks. The entry is `mega_full_index()`, and the device profiling name is also `mega_full_index`.
 
 ## Applicable Products
 
-- Ascend 950: Supported.
+- Ascend 950PR&950DT series products: Supported.
 
 This operator is registered in the `ds41` group of the unified native packaging project, and the source code, `prologue.py`, `qli.py`, and precompiled
 resources are installed with the group. After installation, import `mega_full_index` from `ops.mega_full_index`; for the packaging command, see

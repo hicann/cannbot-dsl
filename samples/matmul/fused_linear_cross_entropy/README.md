@@ -1,13 +1,13 @@
 # 融合线性投影与交叉熵（Cube → Vector）
 
-Ascend 950 CANNBot-DSL 样例：将 BF16 `X[M,H] @ W[V,H].T` 的投影 tile 直接交给逐行 CE。前向返回 FP32 loss/LSE；反向重算投影并返回 BF16 `dlogits`，无需落地 FP32 logits 矩阵。
+Ascend 950PR&950DT系列产品 CANNBot-DSL 样例：将 BF16 `X[M,H] @ W[V,H].T` 的投影 tile 直接交给逐行 CE。前向返回 FP32 loss/LSE；反向重算投影并返回 BF16 `dlogits`，无需落地 FP32 logits 矩阵。
 
 ## 算子介绍
 有效行沿词表轴 `V` 归约：$z_{ij}=\sum_kX_{ik}W_{jk},\ L_i=\log\sum_je^{z_{ij}},\ \ell_i=L_i-z_{i,t_i},\ d_{ij}=g_i(e^{z_{ij}-L_i}-\mathbf1[j=t_i])$，其中 `t_i` 为标签、`g_i` 为上游梯度。
 
 大词表以 `BM=128, BN=256, BK=128` 切块；Cube L0C 的 FP32 tile 经 Fixpipe 交给两块 Vector UB 轮转。前向累积分片 max/sum/目标 logit 并 finalize，反向重算 tile 写 `dlogits`。每个 Vector core 的交接环占 128 KiB UB，前向状态占 8 KiB、反向输出占 32 KiB（不含编译器临时空间）。M512/V155648 省去完整 logits 的逻辑写读共 608 MiB，并非实测 HBM 流量。小词表单分片不调用 finalize。
 
-## 快速开始（仓库根目录，Ascend 950）
+## 快速开始（仓库根目录，Ascend 950PR&950DT系列产品）
 
 ```bash
 PYTHONPATH=samples/matmul/fused_linear_cross_entropy python3 - <<'PY'

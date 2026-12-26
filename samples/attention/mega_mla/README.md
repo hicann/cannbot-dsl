@@ -1,6 +1,6 @@
 # mega_mla 与 mega_mla_continuous
 
-支持 Ascend 950（NPU ARCH 3510）及配套 PyTorch/torch_npu。Native wheel 要求 CANNBotDSL ≥ 0.8.5。
+支持 Ascend 950PR&950DT系列产品（NPU ARCH 3510）及配套 PyTorch/torch_npu。Native wheel 要求 CANNBotDSL ≥ 0.8.5。
 hidden size 为5120，Query LoRA rank 为1280，head dimension 为512。
 T 为本次展平 Query 数；等长请求按 T=B*S，packed 请求通过边界描述。
 

@@ -4,7 +4,7 @@ Dependency version: CANNBot-DSL 0.8.0.
 
 ## Applicable Products
 
-- Ascend 950: Supported
+- Ascend 950PR&950DT series products: Supported
 - Core control: the public parameters support AIC equivalent quotas of 8, 24, 28, and 32; the kernel launches no more than `2*block_num` AIVs
 
 ## Description

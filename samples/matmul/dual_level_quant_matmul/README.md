@@ -26,7 +26,7 @@ $$
 | Bias | 可选一维 float32 Bias，长度为 N，在 Vector 后处理阶段融合 |
 | 多核并行 | 自适应滑动窗口多核调度、边缘基本块重均衡及尾轮再切分 |
 | Cube/Vector 流水 | FP32 局部结果经跨核 UB 缓冲交给 Vector 累加，避免中间结果写回 GM |
-| 支持架构 | NPU ARCH 3510（Ascend 950PR / Ascend 950DT） |
+| 支持架构 | NPU ARCH 3510（Ascend 950PR&950DT系列产品） |
 
 数据流为 `GM -> L1 -> L0A/L0B -> MMAD -> L0C -> UB -> GM`。
 B 的 GM -> L1 搬运保留 FRACTAL_NZ 排布，Torch 层不重排或补齐用户输入。
@@ -90,7 +90,7 @@ pytest test/matmul/dual_level_quant_matmul/test_dual_level_quant_matmul.py -v
 ## 性能数据
 
 本 Sample 与 built-in `aclnnDualLevelQuantMatmulWeightNz` 在部分用例上的
-性能对比结果如下。测试平台为 Ascend 950，采用 MXFP4 输入、NZ 权重、
+性能对比结果如下。测试平台为 Ascend 950PR&950DT系列产品，采用 MXFP4 输入、NZ 权重、
 FP16/BF16 输出和可选 Bias，覆盖对齐与非对齐 Shape。
 两者均使用固定 Shape ACLGraph，每次调用前进行 L2 缓存清理准备，预热
 3 次后重复 30 次，取 msprof Kernel Task Duration 中位数；图中不包含

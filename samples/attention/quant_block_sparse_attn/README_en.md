@@ -28,7 +28,7 @@ $$
 | mask_mode | 0=no mask, 3=right-context causal |
 | GQA | Supported; `N1 % N2 == 0`, and `1 <= N1/N2 <= 16` |
 | D | 128 |
-| Supported Architectures | NPU ARCH 3510 (Ascend 950PR / Ascend 950DT) |
+| Supported Architectures | NPU ARCH 3510 (Ascend 950PR&950DT series products) |
 
 The kernel combines two 128-token sparse KV blocks into one 256-wide macro block and completes QK, dequantization, mask, online Softmax, P quantization, and PV in sequence. Odd blocks, KV tail blocks, and empty sparse tasks all have independent boundary handling.
 

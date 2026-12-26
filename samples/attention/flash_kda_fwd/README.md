@@ -1,6 +1,6 @@
 # FlashKDA Fwd
 
-基于 CANNBot-DSL 的 Kimi Delta Attention 训练前向算子，面向 Ascend 950。公开入口位于 [`flash_kda_fwd.py`](flash_kda_fwd.py)，配套 AICPU 调度位于 [`flash_kda_fwd_metadata.py`](flash_kda_fwd_metadata.py)。先生成 metadata，再计算序列输出、状态以及反向所需的缓存。
+基于 CANNBot-DSL 的 Kimi Delta Attention 训练前向算子，面向 Ascend 950PR&950DT系列产品。公开入口位于 [`flash_kda_fwd.py`](flash_kda_fwd.py)，配套 AICPU 调度位于 [`flash_kda_fwd_metadata.py`](flash_kda_fwd_metadata.py)。先生成 metadata，再计算序列输出、状态以及反向所需的缓存。
 
 ## 功能说明
 
@@ -156,7 +156,7 @@ TND 的 chunk 缓存按 `token_start//64 + logical_batch` 定位各序列首槽�
 
 ## 约束说明
 
-- 支持 Ascend 950，`Dk=Dv=128`，`B>=1`，序列长度大于 0；支持 BNSD、BSND、TND 和非对齐尾块。
+- 支持 Ascend 950PR&950DT系列产品，`Dk=Dv=128`，`B>=1`，序列长度大于 0；支持 BNSD、BSND、TND 和非对齐尾块。
 - 当前实现支持 GQA，要求 `1 <= Nqk <= Nv <= 96` 且 `Nv % Nqk == 0`。
 - 公开输入必须连续且位于同一设备；状态、`A_log`、`dt_bias` 使用 FP32，Q/K/V 使用 BF16。
 - TND 前缀和首项为 0、末项为 T，严格递增；BNSD/BSND 的有效长度必须在 `[1,S]` 内。
@@ -181,7 +181,7 @@ OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 python -m pytest -q test/attention/flash_kda
 
 以下保留原版本的测量记录，不代表本轮修改后重新测量的结果。
 
-测量环境：Ascend 950 PR，cannbotdsl 0.7.1、PyTorch 2.10.0、CANN 9.2.0，32 个 AIC。
+测量环境：Ascend 950PR，cannbotdsl 0.7.1、PyTorch 2.10.0、CANN 9.2.0，32 个 AIC。
 
 `B=1`、`Nqk=Nv=96`、`S=16384`、`Dk=Dv=128`，BF16 输入、FP32 状态，`template="auto"`。
 

@@ -1,4 +1,4 @@
-# GroupSync.release
+# GroupSync.release（试验）
 
 ## 产品支持情况
 
@@ -25,6 +25,9 @@ release(ticket: GroupSyncTicket) -> None
 无返回值。
 
 ## 约束说明
+
+> [!CAUTION]注意
+> 该接口在后续版本可能存在变更，暂不支持应用于生产环境。
 
 - 在核函数的VF区域外调用。调用`release`前，须保证本轮对这块缓冲区的读取已完成。
 - `wait`和`release`一一对应。不要对同一个`ticket`重复调用`release`。

@@ -19,7 +19,7 @@ Here, `act` ∈ {none, relu, gelu(tanh approximation)}, and `add` / `mul` are op
 | Shape range | M, N, and K are all 16~16384, supporting unaligned tail blocks |
 | Multi-core parallelism | AIC sliding-window multi-core scheduling + AIV epilogue, in a single mixed kernel |
 | Inter-core pipeline | The cv_ub cross-core RingBuffer selects 1/2 Buffers based on the UB capacity and passes FP32 intermediate results tile by tile |
-| Supported architectures | NPU ARCH 3510 (Ascend 950PR / Ascend 950DT) |
+| Supported architectures | NPU ARCH 3510 (Ascend 950PR&950DT series products) |
 
 ## Implementation Structure
 
@@ -85,4 +85,4 @@ The performance comparison between the fused_matmul operator implemented based o
 
 ![fused_matmul_perf_compare](../../../docs/figures/fused_matmul.png)
 
-Test conditions: Ascend 950, with FP16 input and output; with the same inputs, the sample uses AOT and built-in uses ACLGraph; L2 is cleared before each call, msprof collects Kernel Duration, and the median of 15 repetitions is taken.
+Test conditions: Ascend 950PR&950DT series products, with FP16 input and output; with the same inputs, the sample uses AOT and built-in uses ACLGraph; L2 is cleared before each call, msprof collects Kernel Duration, and the median of 15 repetitions is taken.

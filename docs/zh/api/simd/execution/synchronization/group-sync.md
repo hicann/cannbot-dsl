@@ -1,4 +1,4 @@
-# GroupSync
+# GroupSync（试验）
 
 ## 产品支持情况
 
@@ -35,6 +35,9 @@ cbd.GroupSync(workspace: Tensor, *, depth: int | None = None, producers: int | N
 返回`GroupSync`对象。
 
 ## 约束说明
+
+> [!CAUTION]注意
+> 该接口在后续版本可能存在变更，暂不支持应用于生产环境。
 
 - 在核函数的VF区域外调用。
 - `workspace`的起始地址须按64字节对齐，容量至少为`128 * depth`字节。调用方须在执行前将其清零，并在所有参与核完成前保留这块空间。

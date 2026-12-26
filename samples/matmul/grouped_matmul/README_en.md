@@ -38,7 +38,7 @@ Supported scenarios ("single/multiple" refers to the tensor count in the tensorl
 | Zero Materialization | The input tensorlist is passed to the kernel as-is, without cat/stack/contiguous |
 | Multi-core Parallelism | Adaptive sliding-window multi-core scheduling + even-row N reversal, with count balancing loads across groups |
 | L2 cache | Adaptively enabled or disabled based on matrix reuse (tail small groups determined group by group) |
-| Supported Architectures | NPU ARCH 3510 (Ascend 950PR / Ascend 950DT) |
+| Supported Architectures | NPU ARCH 3510 (Ascend 950PR&950DT series products) |
 
 Operator structure: the host-side `GmmTiling` derives baseM/baseN/baseK,
 L1/L0 partitioning, and double buffer parameters; the device kernel

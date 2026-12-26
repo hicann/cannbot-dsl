@@ -2,7 +2,7 @@
 
 ## 产品支持情况
 
-- Ascend 950：支持。
+- Ascend 950PR&950DT系列产品：支持。
 
 ## 功能说明
 
@@ -202,7 +202,7 @@ python -m pytest -q test/attention/flash_kda_cp_preprocess/test_flash_kda_cp_pre
 
 ## 性能
 
-测量环境：Ascend 950 PR、CANN 9.2.0，32 AIC / 64 AIV。
+测量环境：Ascend 950PR、CANN 9.2.0，32 AIC / 64 AIV。
 下表为独立 kernel 的 Task Duration，单位为 μs；四轮交错对照，每组预热 3 次、采样 8 次，取组中位数的中位数。
 每次预热和采样前完成 1 GiB 软件 L2 驱逐并同步；驱逐、metadata、Host 和外部 prefix scan 不计入耗时。
 

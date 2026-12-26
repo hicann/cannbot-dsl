@@ -5,7 +5,7 @@ Query 指定的候选 Key 块，计算加权相关性并选择 TopK token，面�
 
 ## 算子介绍
 
-支持 Ascend 950PR / Ascend 950DT。
+支持 Ascend 950PR&950DT系列产品。
 
 QSLI 用于稀疏 Attention 的 token 索引选择。与遍历上下文的 QLI 不同，
 它只读取候选逻辑块覆盖的 Key；候选可由 QLI 输出，也可由调用方提供。

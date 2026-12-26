@@ -26,7 +26,7 @@ $$
 | Bias | Optional one-dimensional float32 Bias with length N, fused in the Vector post-processing stage |
 | Multi-core Parallelism | Adaptive sliding-window multi-core scheduling, edge basic block rebalancing, and final-round re-splitting |
 | Cube/Vector Pipeline | FP32 partial results are handed to the Vector for accumulation through cross-core UB buffers, avoiding writing intermediate results back to GM |
-| Supported Architectures | NPU ARCH 3510 (Ascend 950PR / Ascend 950DT) |
+| Supported Architectures | NPU ARCH 3510 (Ascend 950PR&950DT series products) |
 
 The data flow is `GM -> L1 -> L0A/L0B -> MMAD -> L0C -> UB -> GM`.
 The GM -> L1 movement of B keeps the FRACTAL_NZ arrangement, and the Torch layer does not rearrange or pad user inputs.
@@ -89,7 +89,7 @@ all using NZ weights.
 
 ## Performance Data
 
-The following is the performance comparison of this Sample and the built-in `aclnnDualLevelQuantMatmulWeightNz` on some test cases. The test platform is Ascend 950, using MXFP4 inputs, NZ weights,
+The following is the performance comparison of this Sample and the built-in `aclnnDualLevelQuantMatmulWeightNz` on some test cases. The test platform is Ascend 950PR&950DT series products, using MXFP4 inputs, NZ weights,
 FP16/BF16 outputs, and optional Bias, covering aligned and unaligned Shapes.
 Both use fixed-shape ACLGraph, with L2 cache clearing preparation before each call, 3 warmups
 followed by 30 repetitions, taking the median of the msprof Kernel Task Duration; the figure excludes

@@ -2,7 +2,7 @@
 
 Dependency version: CANNBot-DSL 0.8.0.
 
-This is a Kimi Delta Attention decode fused operator based on CANNBot-DSL, targeting Ascend 950. The implementation is located in [`fused_recurrent_kda_snapshot.py`](fused_recurrent_kda_snapshot.py), and the public Python function name is `fused_recurrent_kda`. The operator reads the initial state from the state pool, computes all candidate tokens of the current round, and saves a complete recurrent state snapshot for each token.
+This is a Kimi Delta Attention decode fused operator based on CANNBot-DSL, targeting Ascend 950PR&950DT series products. The implementation is located in [`fused_recurrent_kda_snapshot.py`](fused_recurrent_kda_snapshot.py), and the public Python function name is `fused_recurrent_kda`. The operator reads the initial state from the state pool, computes all candidate tokens of the current round, and saves a complete recurrent state snapshot for each token.
 
 ## Description
 
@@ -149,7 +149,7 @@ The module also provides `fused_recurrent_kda_functional` with the same signatur
 
 ## Constraints
 
-- Ascend 950 is supported; `B>0`, sequence lengths are positive, `1<=N<=96`, and `Dk=Dv=128`. The head counts of Q/K/V must be the same.
+- Ascend 950PR&950DT series products is supported; `B>0`, sequence lengths are positive, `1<=N<=96`, and `Dk=Dv=128`. The head counts of Q/K/V must be the same.
 - All public input tensors must be contiguous and reside on the same NPU, and their dtypes and shapes must satisfy the preceding table.
 - BSND/BNSD require `C>=B*S`; TND requires `C>=T`. Each item of `ssm_state_indices` must be in `[0,C)`, and slots used in the same call must not repeat, to avoid snapshot overwriting or cross-sequence read/write conflicts.
 - `num_accepted_tokens[b]` must be in `[0,L_b]`. It is used to select historical snapshots and does not mean that only these tokens are computed in the current round.

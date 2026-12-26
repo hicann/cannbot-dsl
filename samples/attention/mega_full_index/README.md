@@ -1,13 +1,13 @@
 # mega_full_index
 
-基于 CANNBotDSL 实现的 DeepSeek V4.1 第 20 层 Indexer 融合算子，面向 Ascend 950
+基于 CANNBotDSL 实现的 DeepSeek V4.1 第 20 层 Indexer 融合算子，面向 Ascend 950PR&950DT系列产品
 （ARCH 3510）。一次 MIX kernel 启动完成 Indexer Prologue QW、Indexer Prologue K
 和 Quant Lightning Indexer（QLI）：生成量化 Q 和 head 权重，更新 K cache，
 计算 token 分数并输出 Top-512 索引及候选块。入口为 `mega_full_index()`，设备 profiling 名称同为 `mega_full_index`。
 
 ## 产品支持情况
 
-- Ascend 950：支持。
+- Ascend 950PR&950DT系列产品：支持。
 
 本算子已登记到统一 Native 编包工程的 `ds41` 组，源码、`prologue.py`、`qli.py` 和预编译
 资源随组安装。安装后从 `ops.mega_full_index` 导入 `mega_full_index`；编包命令见

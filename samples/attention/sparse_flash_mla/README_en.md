@@ -1,6 +1,6 @@
 # Sparse Flash MLA
 
-A non-quantized Sparse Flash MLA (SMLA) operator implemented based on CANNBotDSL, targeting Ascend 950
+A non-quantized Sparse Flash MLA (SMLA) operator implemented based on CANNBotDSL, targeting Ascend 950PR&950DT series products
 (NPU ARCH 3510). The public API `sparse_flash_mla()` automatically selects the N64 sparse branch
 or the generic branch based on the inputs, completing QK, online Softmax, PV accumulation, and output write-back.
 

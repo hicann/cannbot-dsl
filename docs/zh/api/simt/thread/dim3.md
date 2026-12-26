@@ -8,6 +8,19 @@
 
 指定纯SIMT核函数的启动配置。`kernel[grid, block](...)`中，第一个`dim3`指定各维度的线程块数，第二个指定每个线程块在各维度的线程数。
 
+纯SIMT核函数支持以下启动形式。
+
+```python
+kernel[grid, block](...)
+kernel[grid, block, dyn_ub_buf](...)
+```
+
+| 启动配置项 | 说明 |
+| --- | --- |
+| `grid` | `dim3`对象，指定各维度的线程块数。 |
+| `block` | `dim3`对象，指定每个线程块在各维度的线程数，线程总数须为1～1024。 |
+| `dyn_ub_buf` | 可选，动态共享内存大小，单位为字节，默认值为0。须为Python整数，取值范围为0～`2**63 - 1`。 |
+
 ## 函数原型
 
 ```python
@@ -29,7 +42,7 @@ cbd.dim3(x: int = 1, y: int = 1, z: int = 1) -> dim3
 ## 约束说明
 
 - 各维度均为编译期正整数，最大为2³² − 1。每个线程块的线程总数`x * y * z`不能超过1024。
-- 纯SIMT核函数在[vf](../../utils/decorators/vf.md)中省略`thread`。启动时可在两个`dim3`之后指定动态共享内存的字节数，默认为0。
+- 纯SIMT核函数在[vf](../../utils/decorators/vf.md)中省略`thread`。
 
 ## 调用示例
 

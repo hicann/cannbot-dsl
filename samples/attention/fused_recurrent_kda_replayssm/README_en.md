@@ -2,7 +2,7 @@
 
 Dependency version: CANNBot-DSL 0.8.0.
 
-An independent ReplaySSM verify operator based on CANNBot-DSL, targeting Ascend 950. The implementation is located at [`fused_recurrent_kda_replayssm.py`](fused_recurrent_kda_replayssm.py). The operator computes all candidate tokens from a read-only FP32 checkpoint, returns the KDA output, and writes the replay records used by the subsequent Commit.
+An independent ReplaySSM verify operator based on CANNBot-DSL, targeting Ascend 950PR&950DT series products. The implementation is located at [`fused_recurrent_kda_replayssm.py`](fused_recurrent_kda_replayssm.py). The operator computes all candidate tokens from a read-only FP32 checkpoint, returns the KDA output, and writes the replay records used by the subsequent Commit.
 
 ## Description
 
@@ -169,7 +169,7 @@ Verify returns one `out` tensor. The three replay records are output in place th
 
 ## Constraints
 
-- Supports Ascend 950, `B>0`, positive sequence lengths, `1<=N<=96`, and `Dk=Dv=128`. The head counts of Q/K/V must be the same.
+- Supports Ascend 950PR&950DT series products, `B>0`, positive sequence lengths, `1<=N<=96`, and `Dk=Dv=128`. The head counts of Q/K/V must be the same.
 - All tensors must be contiguous and on the same NPU, and dtypes and shapes must satisfy the preceding table. The three replay records use independent buffers, and their capacities and shapes must be identical.
 - The physical batch count of BSND/BNSD must be consistent with `recurrent_state`. The `cu_seqlens` of TND must be int32 `[B+1]`, strictly increasing from 0 to `T`, and the length of each sequence must not exceed `S`. The caller ensures the validity of the NPU prefix sum values.
 - `scale` must be finite, and `lower_bound` must be within `[-5,0]`. Sequence lengths are determined by the actual inputs and the record capacity, and are not fixed at 8.

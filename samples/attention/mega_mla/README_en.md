@@ -2,7 +2,7 @@
 
 ## Applicable Products
 
-- Ascend 950 (NPU ARCH 3510).
+- Ascend 950PR&950DT series products (NPU ARCH 3510).
 - The Query head count `H=8/16/64`, and the head dimension is 512. The hidden size is 5120, and the Q LoRA rank is 1280.
 - Supports multi-request decode. Queries can be flattened as equal-length `T=B*S` or organized as packed Queries through `cu_seqlens_qo`, with empty requests supported.
 - `grid` supports any positive integer from 1 to the available paired AIC/AIV core count of the current stream, using the corresponding `2*grid` AIVs.
